@@ -1,0 +1,47 @@
+<div class="bg-secondary">
+
+    <header class="px-3 py-2 fw-bold fst-italic d-flex flex-row flex-nowrap gap-5 align-items-center">
+        <button type="button" class="btn">
+            <i class="simbolo bi bi-person text-black bg-dark-subtle rounded-circle"></i>
+        </button>
+        <h1 class="h1 mb-0 mt-1">Usuario Ejemplar</h1>
+
+    </header>
+
+
+
+    <div class="categories px-3 py-3">
+        @for (cat of categoriasUsadas; track cat) {
+            <div class="bg-white px-4 py-2 rounded-3 shadow-sm" [ngClass]="cat === categoriaSeleccionada ? 'active' : ''" (click)="filtrarPorCategoria(cat)"><p>{{cat}}</p></div>
+        }
+
+    </div>
+
+    <div class="products d-flex flex-column gap-3 px-3 py-3">
+
+        @for (p of productos; track p.id) {
+            <div class="item bg-white px-3 py-4 rounded-3 shadow-sm" [ngClass]="categoriaSeleccionada != null && categoriaSeleccionada != p.category ? 'd-none' : ''">
+                <div class="item-img">
+                    <img class="rounded-3"
+                         [src]="p.image" alt="">
+                </div>
+                <div class="position-relative">
+                    <h2 class="h5">{{ p.title }}</h2>
+                    <p class="small text-muted">
+                        {{ p.text }}
+                    </p>
+                    <p class="m-0 fw-bold">
+                        {{ p.price }}€
+                    </p>
+
+                    <button type="button" class="add-product btn p-0 rounded-circle" (click)="addCarrito(p)">
+                        <i class="bi bi-plus-lg"></i>
+                    </button>
+                </div>
+            </div>
+        }
+
+    </div>
+
+
+</div>

@@ -1,0 +1,1 @@
+Es la parte que comparten de la interfaz diferentes vistas

@@ -1,0 +1,66 @@
+.simbolo{
+  position: absolute;
+  top: 10px;
+  font-size: 25px;
+  width: 40px;
+  height: 40px;
+}
+
+
+.btn-white {
+  background-color: #FFF;
+}
+
+.categories {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 10px;
+  overflow-x: auto;
+
+  div {
+    min-width: fit-content;
+    cursor: pointer;
+
+    p {
+      margin: 0;
+    }
+
+    &.active {
+      border: 1px solid var(--bs-primary);
+      color: var(--bs-primary);
+      font-weight: bolder;
+    }
+  }
+}
+
+.products {
+
+  .item{
+    display: grid;
+    grid-template-columns: 40% 1fr;
+    align-items: center;
+    justify-content: center;
+    grid-gap: 30px;
+
+    .item-img {
+      position: relative;
+
+      img {
+        width: 100%;
+        object-fit: contain;
+        object-position: center;
+      }
+    }
+
+    .add-product {
+      position: absolute;
+      right: 10px;
+      bottom: 0;
+      width: 30px;
+      height: 30px;
+      background-color: rgba(var(--bs-primary-rgb), 0.1);
+    }
+  }
+
+}
+

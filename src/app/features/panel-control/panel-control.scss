@@ -1,0 +1,63 @@
+.productos {
+  width: 95%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-gap: 15px;
+
+}
+
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    //transform: scale(0);
+    transform: translateY(-100%);
+  }
+  to {
+    opacity: 1;
+    //transform: scale(1);
+    transform: translateY(0);
+  }
+}
+
+@keyframes toggleMove {
+  from {
+    margin-top: 30px;
+  }
+  to {
+    margin-top: 100px;
+  }
+}
+
+.popup {
+  width: 100%;
+  height: 100dvh;
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  z-index: 999;
+  background-color: rgba(0, 0, 0, 0.8);
+  animation: slideIn .25s ease-in-out;
+
+  .popup-scroll {
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+
+    .popup-content {
+      width: 85%;
+      background-color: #FFF;
+      position: relative;
+      margin: 30px auto;
+      /*animation: toggleMove .5s ease-in-out infinite alternate;*/
+
+      button {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+      }
+    }
+  }
+}

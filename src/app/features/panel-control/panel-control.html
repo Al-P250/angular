@@ -1,0 +1,64 @@
+<div>
+    <h1 class="text-center border-bottom pb-3 mt-3">Mis productos</h1>
+</div>
+
+<div class="productos m-auto mt-3">
+
+    @for (producto of productos; track producto.title) {
+
+        <div class="item border py-4 px-3 rounded-3 shadow-sm">
+            <h2 class="h5 text-center mb-3">{{ producto.title }}</h2>
+            <p class="small text-muted text-center">
+                {{ producto.text }}
+            </p>
+            <div class="row">
+                <p class="col-5 small mb-0">Stock: <span class="fw-bold">{{ producto.stock }}</span></p>
+                <p class="col-7 small mb-0">Precio/ud: <span class="fw-bold">{{ producto.price }}€</span></p>
+            </div>
+            <div class="mt-3">
+                <button type="button" class="btn btn-outline-dark btn-sm w-100" (click)="botonPresionado(producto)">Ver
+                    producto
+                </button>
+            </div>
+
+            @if (producto.stock === 0) {
+                <div class="alert alert-danger text-center py-2 mt-3 mb-0">
+                    No hay existencias
+                </div>
+            }
+
+            @if (producto.stock <= 2 && producto.stock != 0) {
+                <div class="alert alert-warning text-center py-2 mt-3 mb-0">
+                    Pocas existencias
+                </div>
+            }
+
+        </div>
+    }
+</div>
+
+
+
+@if (productoSeleccionado != null) {
+    <!--    <div class="alert alert-success w-75 py-2 position-fixed bottom-0" style="right: 10px">-->
+            <!--        El producto seleccionado es {{productoSeleccionado.title}}-->
+            <!--    </div>-->
+
+    <div class="popup">
+
+        <div class="popup-scroll">
+
+            <div class="popup-content py-5 px-3 rounded-3">
+                <button type="button" class="btn btn-danger" (click)="cerrarPopup()">X</button>
+
+                <h2 class="h5 mb-3 text-center">{{productoSeleccionado.title}}</h2>
+                <p class="text-center text-muted small mb-3">
+                    {{productoSeleccionado.text}}
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+}
